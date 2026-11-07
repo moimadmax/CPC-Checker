@@ -1,3 +1,6 @@
+V5.2
+ - Ajout d'un système qui revalide le cookie antibot
+
 v5.1
  - Correction du plantage lorsqu'il n'y avait plus de discussions non lue
  - Suppression du contentScript qui permettait de masqué les utilisateurs ignorés

@@ -3,7 +3,7 @@
 const ls = chrome.storage.local;
 const ss = chrome.storage.session;
 
-let settings = { accesUrl: '', update: '', popup: '', bookmarksEnabled: '', bookmarksSync: '', searchEnabled: '', bookmarksContent: ''} ;
+let settings = { accesUrl: '', update: '', popup: '', bookmarksEnabled: '', bookmarksSync: '', searchEnabled: '', bookmarksContent: '', antibotBypassEnabled: '', antibotBypassSettings: ''} ;
 let session = { cache: '', nbThread: 0, nbMsg: 0, links:[] };
 let initialised = false;
 
@@ -16,12 +16,29 @@ function install(){
   settings.bookmarksSync = '0';
   settings.searchEnabled = '1';
   settings.bookmarksContent = '{"bookmarks":[], "lastUpdated":0}';
+  settings.antibotBypassEnabled = '1';
+  settings.antibotBypassSettings = {name:"cpc_gate", value:"1"};
   ls.set({ 'settings': settings });
 }
 
+function refreshCookies(){
+  //document.cookie='cpc_gate=1;path=/;max-age=604800;secure;samesite=lax'
+  chrome.cookies.set({
+    url: settings.accesUrl,
+    expirationDate: Date.now() + 604800,
+    name: settings.antibotBypassSettings["name"],
+    value: settings.antibotBypassSettings["value"],
+    path: "/",
+    secure: true,
+    sameSite: "lax"
+  });
+}
 
 // Initialisation de l'extension
 function init(){
+  if(settings.antibotBypassEnabled == '1'){ 
+    refreshCookies();
+  }
   chrome.alarms.create('refresh', {periodInMinutes: parseInt(settings.update, 10)});
   if(settings.popup == '1'){
     chrome.action.setPopup({popup: "popup.html"});
@@ -189,8 +206,12 @@ chrome.runtime.onInstalled.addListener(function(details) {
       install();
       break;
     case 'update':
+      settings.antibotBypassEnabled = '1';
+      settings.antibotBypassSettings = {name:"cpc_gate", value:"1"};
       break;
     case 'browser_update':
+      settings.antibotBypassEnabled = '1';
+      settings.antibotBypassSettings = {name:"cpc_gate", value:"1"};
       break;
   }
 });
