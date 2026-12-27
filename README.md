@@ -15,6 +15,7 @@ Cette extension:
 - Offre un champ de recherche direct avec les moteurs DuckDuckGo, Qwant et Google au choix.
 - Permet de masquer les posts des utilisateurs ignorés.
 - Permet la synchronisation des favoris entre vos navigateurs.
+- Contourne l'antibot.
 
 # Autorisations :
 - Alarms : Utilisé afin de rafraichir l'extension toutes les x minutes
@@ -22,3 +23,4 @@ Cette extension:
 - Storage.Sync : Synchronisation des favoris.
 - Storage.Local : Sauvegarde des réglages.
 - Storage.Session : Cache.
+- Cookies : Valider le cookie de la page du forum afin de passer l'antibot.

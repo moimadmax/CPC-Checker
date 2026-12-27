@@ -92,7 +92,7 @@ function refreshCounter(callback) {
     // Extrait le nombre de Thread non lu
     function parseNbThread(string){
       let toReturn = 0;
-      let pattern=/<!--Notifications-->[^!]*?<span class="pm-folder-count js-notifications-folder-count" title="([0-9]+)"/;
+      let pattern=/<!--Notifications-->[^!]*?<span class="[^"]*js-notifications-folder-count[^"]*"[^>]*title="([0-9]+)"/;
       let result = string.match(pattern);
       if(result){
         toReturn = parseInt(result[1], 10);
@@ -103,7 +103,7 @@ function refreshCounter(callback) {
     // Extrait le nombre de message non lu
     function parseNbMsg(string){
       let toReturn = 0;
-      let pattern=/<!--Messages-->[^!]*?<span class="pm-folder-count" title="([0-9]+)">/;
+      let pattern=/<!--Messages-->[^!]*?<span class="[^"]*js-pm-folder-count[^"]*"[^>]*title="([0-9]+)"/;
       let result = string.match(pattern);
       if(result){
         toReturn = parseInt(result[1], 10);
